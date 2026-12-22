@@ -1,31 +1,72 @@
-# Change these first
-owner: upptime # Your GitHub organization or username, where this repository lives
-repo: upptime # The name of this repository
+owner: komputa-io
+repo: tendials-status
 
 sites:
-  - name: Google
-    url: https://www.google.com
-  - name: Wikipedia
-    url: https://en.wikipedia.org
-  - name: Hacker News
-    url: https://news.ycombinator.com
-  - name: Secret Site
-    url: $SECRET_SITE
+  - name: Web Workbench & Companion PWA
+    url: https://app.tendials.co.uk/health
+    expectedStatusCodes:
+      - 200
+    __dangerous__body_down_if_text_missing: '"status":"ok"'
+  - name: Core API & Real-Time Sync
+    url: https://api.tendials.co.uk/health
+    expectedStatusCodes:
+      - 200
+    __dangerous__body_down_if_text_missing: Healthy
+  - name: Help Center & Trust Center
+    url: https://app.tendials.co.uk/help
+    expectedStatusCodes:
+      - 200
+  - name: Desktop Copilot Downloads
+    url: https://app.tendials.co.uk/api/public/downloads/desktop
+    expectedStatusCodes:
+      - 200
+    __dangerous__body_down_if_text_missing: '"windows-msi"'
+  - name: LinkedIn Bridge Downloads
+    url: https://app.tendials.co.uk/api/public/downloads/extension
+    expectedStatusCodes:
+      - 200
+    __dangerous__body_down_if_text_missing: '"extensionId"'
 
 status-website:
-  # Add your custom domain name, or remove the `cname` line if you don't have a domain
-  # Uncomment the `baseUrl` line if you don't have a custom domain and add your repo name there
-  cname: demo.upptime.js.org
-  # baseUrl: /your-repo-name
-  logoUrl: https://raw.githubusercontent.com/upptime/upptime.js.org/master/static/img/icon.svg
-  name: Upptime
-  introTitle: "**Upptime** is the open-source uptime monitor and status page, powered entirely by GitHub."
-  introMessage: This is a sample status page which uses **real-time** data from our [GitHub repository](https://github.com/upptime/upptime). No server required — just GitHub Actions, Issues, and Pages. [**Get your own for free**](https://github.com/upptime/upptime)
+  cname: status.tendials.co.uk
+  theme: light
+  logoUrl: https://raw.githubusercontent.com/komputa-io/tendials-status/master/assets/tendials-icon.png
+  favicon: https://raw.githubusercontent.com/komputa-io/tendials-status/master/assets/tendials-icon.png
+  name: TenDials Status
+  introTitle: "**TenDials** Service Status"
+  introMessage: "Live availability and incident history for **TenDials** (operated by Komputa Limited, UK). Monitored independently of Azure UK South every 5 minutes. For support, email [support@tendials.co.uk](mailto:support@tendials.co.uk)."
   navbar:
     - title: Status
       href: /
-    - title: GitHub
-      href: https://github.com/$OWNER/$REPO
+    - title: Help Center
+      href: https://app.tendials.co.uk/help
+    - title: Trust & Legal
+      href: https://app.tendials.co.uk/trust
+    - title: Sign in
+      href: https://app.tendials.co.uk/sign-in
+  css: |
+    :root {
+      --body-background-color: #f8fafc;
+      --body-text-color: #0f172a;
+      --card-background-color: #ffffff;
+      --nav-background-color: #ffffff;
+      --nav-border-bottom-color: #e2e8f0;
+      --card-border-color: #e2e8f0;
+      --tag-up-background-color: #ecfdf5;
+      --tag-up-color: #047857;
+      --tag-down-background-color: #fef2f2;
+      --tag-down-color: #b91c1c;
+      --tag-degraded-background-color: #fffbeb;
+      --tag-degraded-color: #b45309;
+      --link-color: #1d4ed8;
+    }
 
-# Upptime also supports notifications, assigning issues, and more
-# See https://upptime.js.org/docs/configuration
+assignees:
+  - johnkattenhorn
+
+workflowSchedule:
+  graphs: "0 0 * * *"
+  responseTime: "0 23 * * *"
+  staticSite: "0 1 * * *"
+  summary: "0 0 * * *"
+  uptime: "*/5 * * * *"
